@@ -3,9 +3,8 @@ name: Sync Store Catalog
 
 on:
   workflow_dispatch:
-  # After Omnibus confirms permission, uncomment these two lines:
-  # schedule:
-  #   - cron: '17 */4 * * *'
+  schedule:
+    - cron: '17 */4 * * *'
 
 permissions:
   contents: read
