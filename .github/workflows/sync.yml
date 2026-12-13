@@ -1,16 +1,21 @@
-name: Sync Staff Picks
+
+name: Sync Store Catalog
+
 on:
   workflow_dispatch:
   # After Omnibus confirms permission, uncomment these two lines:
   # schedule:
   #   - cron: '17 */4 * * *'
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: catalog-pages
   cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -18,12 +23,20 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
+
     steps:
       - uses: actions/checkout@v4
+
       - run: python3 scripts/sync.py
+
+      - name: Include Preorders
+        run: cp preorders.json public/preorders.json
+
       - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+
       - uses: actions/deploy-pages@v4
         id: deploy
