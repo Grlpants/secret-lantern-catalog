@@ -16,13 +16,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+
+  # JOB 1: RETRIEVE AND PACKAGE CATALOG DATA
+
   sync:
+    name: Synchronize Catalog
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      artifact_name: ${{ steps.artifact.outputs.name }}
 
     steps:
       - name: Checkout repository
@@ -31,17 +34,45 @@ jobs:
       - name: Synchronize Omnibus catalog
         run: python3 scripts/sync.py
 
+      - name: Verify catalog files
+        run: |
+          ls -lh public/
+          python3 -m json.tool public/staff-picks.json > /dev/null
+          python3 -m json.tool public/new-arrivals.json > /dev/null
+          python3 -m json.tool public/preorders.json > /dev/null
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
+
+      - name: Set unique artifact name
+        id: artifact
+        run: echo "name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
 
       - name: Upload catalog artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: public
-          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ steps.artifact.outputs.name }}
+
+
+  # JOB 2: PUBLISH CATALOG TO GITHUB PAGES
+
+  deploy:
+    name: Deploy Catalog
+    needs: sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Allow artifact registration
+        run: sleep 30
 
       - name: Deploy catalog to GitHub Pages
         uses: actions/deploy-pages@v5
-        id: deploy
+        id: deployment
         with:
-          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact_name: ${{ needs.sync.outputs.artifact_name }}
