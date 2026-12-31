@@ -1,0 +1,54 @@
+{
+  "updatedAt": "2026-12-31T06:34:34.032199+00:00",
+  "products": [
+    {
+      "id": 1342666,
+      "title": "Large organic tote bag",
+      "price": 30,
+      "imageUrl": "https://cdn.printful.me/t/quick-stores/products/17997254-378-6b2315475f3a0",
+      "productUrl": "https://thesecretlantern.printful.me/product/large-organic-tote-bag"
+    },
+    {
+      "id": 1342535,
+      "title": "The Secret Lantern Premium Sweatshirt",
+      "price": 48.5,
+      "imageUrl": "https://cdn.printful.me/t/quick-stores/products/17997254-411-6b2309ba1fa31",
+      "productUrl": "https://thesecretlantern.printful.me/product/the-secret-lantern-premium-sweatshirt"
+    },
+    {
+      "id": 1125554,
+      "title": "Lantern Embroidered Patch",
+      "price": 24.13,
+      "imageUrl": "https://cdn.printful.me/t/quick-stores/products/17997254-516-6aa9b40a327b4",
+      "productUrl": "https://thesecretlantern.printful.me/product/lantern-embroidered-patch"
+    },
+    {
+      "id": 1112404,
+      "title": "The Secret Lantern Tee",
+      "price": 19,
+      "imageUrl": "https://cdn.printful.me/t/quick-stores/products/17997254-71-6a9e062b2393c",
+      "productUrl": "https://thesecretlantern.printful.me/product/first-print-lantern-tee"
+    },
+    {
+      "id": 1112337,
+      "title": "Keeper of the Lantern - Tote w/pocket",
+      "price": 35,
+      "imageUrl": "https://cdn.printful.me/t/quick-stores/products/17997254-274-6a9df996272b2",
+      "productUrl": "https://thesecretlantern.printful.me/product/keeper-of-the-lantern-tote-wpocket"
+    },
+    {
+      "id": 1112312,
+      "title": "Keeper of the Lantern Tee",
+      "price": 25,
+      "imageUrl": "https://cdn.printful.me/t/quick-stores/products/17997254-71-6a9df60403a72",
+      "productUrl": "https://thesecretlantern.printful.me/product/keeper-of-the-lantern-tee"
+    },
+    {
+      "id": 898296,
+      "title": "Premium The Secret Lantern full zip hoodie",
+      "price": 48,
+      "imageUrl": "https://cdn.printful.me/t/quick-stores/products/17997254-943-69dd273c36d57",
+      "productUrl": "https://thesecretlantern.printful.me/product/premium-full-zip-hoodie"
+    }
+  ]
+}
