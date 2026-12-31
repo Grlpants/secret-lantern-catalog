@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
 
-  # JOB 1: RETRIEVE AND PACKAGE CATALOG DATA
+  # JOB 1: SYNCHRONIZE AND PACKAGE CATALOGS
 
   sync:
     name: Synchronize Catalog
@@ -34,12 +34,16 @@ jobs:
       - name: Synchronize Omnibus catalog
         run: python3 scripts/sync.py
 
+      - name: Include Printful merchandise
+        run: cp merch.json public/merch.json
+
       - name: Verify catalog files
         run: |
           ls -lh public/
           python3 -m json.tool public/staff-picks.json > /dev/null
           python3 -m json.tool public/new-arrivals.json > /dev/null
           python3 -m json.tool public/preorders.json > /dev/null
+          python3 -m json.tool public/merch.json > /dev/null
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
@@ -55,7 +59,7 @@ jobs:
           name: ${{ steps.artifact.outputs.name }}
 
 
-  # JOB 2: PUBLISH CATALOG TO GITHUB PAGES
+  # JOB 2: PUBLISH CATALOGS
 
   deploy:
     name: Deploy Catalog
